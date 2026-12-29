@@ -5,21 +5,21 @@
 class Cv < Formula
   desc "CLI for the .cv open file format (PDF + Markdown + HTML + embeddings)"
   homepage "https://cvfile.org"
-  version "0.3.1"
+  version "0.3.2"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/cvfile/cv/releases/download/v0.3.1/cv_0.3.1_macos_x86_64.tar.gz"
-      sha256 "e027cff0118d3c50010ee5f1f693ebb522d9e70b7e649051cabbe568cc831656"
+      url "https://github.com/cvfile/cv/releases/download/v0.3.2/cv_0.3.2_macos_x86_64.tar.gz"
+      sha256 "54d206b4cb4ff09c66fed73b2a61e2286b85b2f4a4b8f73c64069b33984b23e8"
 
       define_method(:install) do
         bin.install "cv"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/cvfile/cv/releases/download/v0.3.1/cv_0.3.1_macos_arm64.tar.gz"
-      sha256 "00c9ac5d0d44a22a0d552ed9a55db770923e5f451e4c1afc2f0ec1e52b97c7a3"
+      url "https://github.com/cvfile/cv/releases/download/v0.3.2/cv_0.3.2_macos_arm64.tar.gz"
+      sha256 "84e8538e41f61b0f6e85a5b8694122afe31b53ccf139a575b45192b0000c4e8e"
 
       define_method(:install) do
         bin.install "cv"
@@ -29,19 +29,26 @@ class Cv < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/cvfile/cv/releases/download/v0.3.1/cv_0.3.1_linux_x86_64.tar.gz"
-      sha256 "75ca81aec066df6e0d825617b0e22d0db1273f8cf8de4191c5118fdac175fe06"
+      url "https://github.com/cvfile/cv/releases/download/v0.3.2/cv_0.3.2_linux_x86_64.tar.gz"
+      sha256 "57f2b2c31230f2800786ad3109b8405fc59582cc225e433098f8c46bd7a93a9e"
       define_method(:install) do
         bin.install "cv"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/cvfile/cv/releases/download/v0.3.1/cv_0.3.1_linux_arm64.tar.gz"
-      sha256 "a796c9f094a9b86a00bfb86b5674b44dfd30c39a17a5c97bc1affddd1387c6e1"
+      url "https://github.com/cvfile/cv/releases/download/v0.3.2/cv_0.3.2_linux_arm64.tar.gz"
+      sha256 "5b966c718df0080feb86f7a0b55959d8d4cc21f6ec4b05b4cda87ab66f85d885"
       define_method(:install) do
         bin.install "cv"
       end
     end
+  end
+
+  def caveats
+    <<~EOS
+      To open .cv files in your PDF viewer with a double click, run once:
+        cv associate
+    EOS
   end
 
   test do
